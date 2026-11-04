@@ -12,6 +12,7 @@ Performance benchmarks for [Landlab](https://github.com/landlab/landlab), writte
 | `benchmarks/bench_flexure.py` | `Flexure.subside_loads`, by grid size and number of loads |
 | `benchmarks/bench_grid.py` | Construction time and memory, plus gradients and mappers, on all seven grid types |
 | `benchmarks/bench_openmp_scaling.py` | Thread scaling (1, 2, 4, 8 OpenMP threads) of the parallel raster kernels; needs `threadpoolctl` |
+| `benchmarks/bench_components.py` | One `run_one_step` of FlowAccumulator (D8, D4), FastscapeEroder, LinearDiffuser, ExponentialWeatherer and DepthDependentDiffuser, by grid size |
 | `benchmarks/_common.py` | Shared helpers: `make_grid(kind, size)` and the size profiles (not a benchmark) |
 
 ## Running
