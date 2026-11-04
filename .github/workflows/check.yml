@@ -20,7 +20,7 @@ jobs:
       - name: Install landlab (master) and asv
         run: |
           pip install "landlab @ git+https://github.com/landlab/landlab.git@master"
-          pip install asv nox
+          pip install asv nox threadpoolctl
 
       - name: Run each benchmark once
         run: nox -s bench-check
