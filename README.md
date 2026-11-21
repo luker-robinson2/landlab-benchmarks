@@ -10,6 +10,8 @@ Performance benchmarks for [Landlab](https://github.com/landlab/landlab), writte
 | `benchmarks/bench_raster_gradients.py` | Raster gradient, difference and flux divergence, by grid size |
 | `benchmarks/bench_raster_fill.py` | Building raster graph connectivity (nodes, links, patches, faces) |
 | `benchmarks/bench_flexure.py` | `Flexure.subside_loads`, by grid size and number of loads |
+| `benchmarks/bench_grid.py` | Construction time and memory, plus gradients and mappers, on all seven grid types |
+| `benchmarks/_common.py` | Shared helpers: `make_grid(kind, size)` and the size profiles (not a benchmark) |
 
 ## Running
 
@@ -37,6 +39,16 @@ asv run master^!                  # the tip of landlab's master branch
 asv run v2.10.0..master --steps 10
 asv publish && asv preview        # browse the results as a website
 asv compare v2.11.0 master        # what got faster or slower
+```
+
+### Sizes
+
+The grid benchmarks run at named sizes (small fits in L1/L2 cache, medium in the
+last-level cache, large overflows it). `LANDLAB_BENCH_PROFILE` picks which run:
+`quick` (small), `regular` (small and medium, the default) or `full` (all three).
+
+```bash
+LANDLAB_BENCH_PROFILE=full asv run --python=same --bench grid
 ```
 
 ## Threads and timing
